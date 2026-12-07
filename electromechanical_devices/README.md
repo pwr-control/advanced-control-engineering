@@ -14,6 +14,7 @@ in the control notes.
    circuit analysis (current sources, magnet sources).
 3. **Electromechanical devices** — device basics, quasi-static field theory in stationary
    and moving reference frames, electrical equations (stationary circuits, moving coils),
-   energy analysis, solenoid actuator example.
+   energy analysis, solenoid actuator of a proportional valve (double-solenoid valve,
+   linearized model, current and position control, MATLAB example).
 
 Figures are in `figures/`.
