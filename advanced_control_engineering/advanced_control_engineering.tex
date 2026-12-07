@@ -114,7 +114,7 @@
 	% =============================================================
 	%  Fine frontespizio
 	% =============================================================
-	\newpage
+	\cleardoublepage % print edition: page 2, the inside front cover, stays blank
 	\pagenumbering{arabic}
 	\setcounter{page}{1}
 	\tableofcontents
@@ -11704,7 +11704,7 @@ To represent a generic thermal equipment we consider the following stack of comp
 Figure~\ref{fig1} shows a simple thermal structure of a generic cooling system, where
 \begin{figure}[H]
 	\centering
-	\includegraphics[width = 500pt, angle = 0, keepaspectratio]{figures/generic_thermal_model/generic_thermal_model_4.eps}
+	\makebox[\linewidth][c]{\includegraphics[width = 500pt, angle = 0, keepaspectratio]{figures/generic_thermal_model/generic_thermal_model_4.eps}}
 	\captionsetup{width=0.5\textwidth, font=small}	
 	\caption{Generic thermal structure for a generic electromechanical system.}
 	\label{fig1}
@@ -12017,8 +12017,8 @@ As shown in Figure~\ref{fig3}, the common fluid coolant is driven by an external
 	where $u_\text{pi}(k)$ is the output of the PI-control at instant $k$.
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width = 500pt, angle=0, 
-		keepaspectratio]{figures/dynamical_plant_ctrl_dt.eps}
+		\makebox[\linewidth][c]{\includegraphics[width = 500pt, angle=0,
+		keepaspectratio]{figures/dynamical_plant_ctrl_dt.eps}}
 		\captionsetup{width=0.5\textwidth, font=small}		
 		\caption{Control system implementation with state observer in discrete time 
 			domain.}
@@ -13264,8 +13264,8 @@ The following control architecture has been chosen (see also Figure
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width = 500pt, angle = 0, 
-	keepaspectratio]{figures/single_phase_inverter/harmonic_comp_1.eps}
+	\makebox[\linewidth][c]{\includegraphics[width = 500pt, angle = 0,
+	keepaspectratio]{figures/single_phase_inverter/harmonic_comp_1.eps}}
 	\captionsetup{width=0.5\textwidth, font=small}		
 	\caption{Control architecture for harmonic compensator.}
 	\label{figure_singlephaseinverter_ctrl}
@@ -15585,12 +15585,13 @@ Table~\ref{mpc_sv_map}
 \begin{table}[H]
 	\small
 	\begin{center}
+		\makebox[\linewidth][c]{%
 		\begin{tblr}{
 				hlines,
 				vlines,
 				row{1}={bg=lightgray}
-			} 
-			$\Big(u_\alpha(k-1),\ u_\beta(k-1)\Big)\quad$ & $\quad 
+			}
+			$\Big(u_\alpha(k-1),\ u_\beta(k-1)\Big)\quad$ & $\quad
 			\mathcal{U}(k)$	\\
 			$\big(0,\,0\big)\quad$ & $\quad\frac{2}{3}\left\lbrace 
 			\big(0,\,0\big);\,\big(1,\,0\big);\,\big(\frac{1}{2},\, \frac{\sqrt{3}}{2} 
@@ -15623,7 +15624,7 @@ Table~\ref{mpc_sv_map}
 			\quad$&$\quad\frac{2}{3}\left\lbrace
 			\big(0,\,0\big);\,\,\big(\frac{1}{2},\,-\frac{\sqrt{3}}{2}\big);\, 
 			\big(1,\,0\big);\,\big(-\frac{1}{2},\,-\frac{\sqrt{3}}{2}\big)\right\rbrace$ \\
-		\end{tblr}
+		\end{tblr}}
 	\end{center}
 	\captionsetup{width=.5\textwidth}
 	\caption{Set of admissible output voltages $\mathcal{U}(k)$ from a given 

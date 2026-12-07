@@ -115,7 +115,7 @@
 	% =============================================================
 	%  Fine frontespizio
 	% =============================================================
-	\newpage
+	\cleardoublepage % print edition: page 2, the inside front cover, stays blank
 	\pagenumbering{arabic}
 	\setcounter{page}{1}
 	\tableofcontents
@@ -3830,8 +3830,9 @@ where $x_0=x_v^{\text{max}}$ is the working gap in the central position, which i
 		% springs to the housing
 		\draw[decorate, decoration={zigzag, segment length=4pt, amplitude=3pt}] (1.2,-0.3) -- (2.2,-0.3);
 		\draw[decorate, decoration={zigzag, segment length=4pt, amplitude=3pt}] (-1.2,-0.3) -- (-2.2,-0.3);
-		\fill[pattern=north east lines] (2.2,-0.55) rectangle (2.35,-0.1); \draw (2.2,-0.55) -- (2.2,-0.1);
-		\fill[pattern=north east lines] (-2.35,-0.55) rectangle (-2.2,-0.1); \draw (-2.2,-0.55) -- (-2.2,-0.1);
+		% spring seats hatched with clipped lines: TikZ patterns are written in RGB, which the print shop does not want
+		\begin{scope} \clip (2.2,-0.55) rectangle (2.35,-0.1); \foreach \hy in {-0.75,-0.65,...,-0.05} \draw[line width=0.4pt] (2.2,\hy) -- ++(0.25,0.25); \end{scope} \draw (2.2,-0.55) -- (2.2,-0.1);
+		\begin{scope} \clip (-2.35,-0.55) rectangle (-2.2,-0.1); \foreach \hy in {-0.75,-0.65,...,-0.05} \draw[line width=0.4pt] (-2.35,\hy) -- ++(0.25,0.25); \end{scope} \draw (-2.2,-0.55) -- (-2.2,-0.1);
 		\node[below] at (1.7,-0.4) {\small $k_v/2$}; \node[below] at (-1.7,-0.4) {\small $k_v/2$};
 		% displacement
 		\draw[->, thick] (0,0.75) -- (1,0.75) node[right] {$x_v,\ v_v$};

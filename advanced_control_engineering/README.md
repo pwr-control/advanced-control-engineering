@@ -5,6 +5,10 @@
 representation to nonlinear and optimal control, with examples drawn from power electronics,
 electrical drives and mechatronics.
 
+For the printed copy (metal spiral binding, A4, both sides) compile
+`advanced_control_engineering_print.tex`, which gives `advanced_control_engineering_print.pdf`; see the print edition
+section of the main README.
+
 ## Contents
 
 1. **Linear System Theory and Design** — state-space representation, discretization,
