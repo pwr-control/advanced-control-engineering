@@ -4,6 +4,10 @@
 summarizing the electromagnetic background needed for the machine and actuator models used
 in the control notes.
 
+For the printed copy (metal spiral binding, A4, both sides) compile
+`electromechanical_devices_print.tex`, which gives `electromechanical_devices_print.pdf`; see the print edition
+section of the main README.
+
 ## Contents
 
 1. **Review of Maxwell's equations** — Maxwell's equations (constitutive relations,

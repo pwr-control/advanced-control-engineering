@@ -127,13 +127,86 @@ innerbottommargin=6pt
 \renewcommand{\footrulewidth}{0.4pt}
 
 
-\geometry{
-	a4paper,
-	top    = 2.5cm,
-	bottom = 3.0cm,
-	left   = 2.5cm,
-	right  = 2.5cm
-}
+% ===================== PAGE GEOMETRY =====================
+% Screen edition (default): A4, one-sided.
+%
+% Print edition: compile <document>_print.tex, the wrapper next to each
+% document, which defines \PrintEdition and then loads the document. It follows
+% the Pixartprinting spec for metal spiral binding ("spirale metallica"),
+% A4 portrait, printed on both sides ("fronte e retro"), spiral on the left:
+%   - trim ("taglio"): A4, 210 x 297 mm;
+%   - bleed ("abbondanza"): 3 mm on every side, so the PDF page is 216 x 303 mm;
+%   - safe area ("area sicura"): 5 mm inside the trim, 15 mm on the spiral side;
+%   - no crop marks; page 1 is the front cover and page 2 the inside front
+%     cover, the second-last page is the inside back cover and the last page
+%     the back cover.
+% The text block keeps the 16 cm width of the screen edition, so line and page
+% breaks do not change; it moves 5 mm away from the spiral: 3 cm on the spiral
+% side (left on odd pages, right on even pages) and 2 cm on the outer side.
+\makeatletter
+\ifdefined\PrintEdition
+	\geometry{
+		twoside,
+		paperwidth    = 216mm,
+		paperheight   = 303mm,
+		layoutwidth   = 210mm,
+		layoutheight  = 297mm,
+		layouthoffset = 3mm,
+		layoutvoffset = 3mm,
+		top    = 2.5cm,
+		bottom = 3.0cm,
+		inner  = 3.0cm,
+		outer  = 2.0cm
+	}
+	% Trim and bleed boxes (in bp) for the prepress check; pdflatex only.
+	\ifdefined\pdfpageattr
+		\pdfpageattr{/TrimBox [8.50394 8.50394 603.77953 850.39370] /BleedBox [0 0 612.28346 858.89764]}
+	\fi
+	% The shop wants CMYK: xcolor colours (boxes, tables, TikZ) are written in
+	% CMYK, with greys and black on the K ink only, and the logo in greyscale.
+	% Figures are included as they are, so they must be CMYK or greyscale too
+	% (from MATLAB: print -depsc -cmyk). Switched on at the end of
+	% \begin{document}, after tabularray has loaded ninecolors, whose colour
+	% definitions fail when the target model is already cmyk.
+	\AddToHook{begindocument/end}{\selectcolormodel{cmyk}}
+	% The shop wants strokes of at least 0.25 pt: pgfplots draws ticks 0.2 pt wide.
+	\pgfplotsset{every tick/.append style={line width=0.3pt}}
+	% Running head and foot mirrored on even pages: the logo stays on the outer edge.
+	\fancyhf{}
+	\fancyhead[LO,RE]{\slshape\nouppercase{\leftmark}}
+	\fancyhead[RO,LE]{\includegraphics[height=0.75cm]{../AAA_template_latex_settings/pwr-control_logo_doc_gray.png}}
+	\fancyfoot[LO,RE]{\href{http://www.pwr-control.com}{pwr-control.com}}
+	\fancyfoot[C]{-\ \thepage\ -}
+	% Chapters open on odd pages; the page left blank before them has no head or foot.
+	\renewcommand*{\cleardoublepage}{%
+		\clearpage
+		\if@twoside\ifodd\c@page\else
+			\hbox{}\thispagestyle{empty}\newpage
+			\if@twocolumn\hbox{}\newpage\fi
+		\fi\fi}
+	% Back cover: the last page of the PDF.
+	\newcommand{\BackCover}{%
+		\null\vfill
+		\begin{center}
+			\includegraphics[height=1cm]{../AAA_template_latex_settings/pwr-control_logo_doc_gray.png}\\[8pt]
+			\href{http://www.pwr-control.com}{pwr-control.com}
+		\end{center}}
+	% The inner pages end on an even page; then come the inside back cover
+	% (blank) and the back cover, so the page count is even.
+	\AtEndDocument{%
+		\cleardoublepage
+		\thispagestyle{empty}\null\newpage
+		\thispagestyle{empty}\BackCover\newpage}
+\else
+	\geometry{
+		a4paper,
+		top    = 2.5cm,
+		bottom = 3.0cm,
+		left   = 2.5cm,
+		right  = 2.5cm
+	}
+\fi
+\makeatother
 
 \hypersetup{
 	colorlinks = true,
@@ -141,5 +214,9 @@ innerbottommargin=6pt
 	linkcolor  = black,
 	citecolor  = black
 }
+% On paper links are plain text: the print edition prints them in black.
+\ifdefined\PrintEdition
+	\hypersetup{urlcolor = black}
+\fi
 
 \pagenumbering{gobble}
